@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kava Content Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceee8;--sf:#fff;--ink:#1c211e;--mut:#5e6a63;--line:#d6dbd2;--brand:#1f4d3f;--bi:#fff;--t1:#d38a2a;--t2:#c66b92;--t3:#4a85c7;--t4:#5aa04a;--t5:#8c6bc9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131916;--sf:#1c2420;--ink:#e8ece6;--mut:#98a59d;--line:#2c3732;--brand:#74c4a3;--bi:#0f1a15;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131916;--sf:#1c2420;--ink:#e8ece6;--mut:#98a59d;--line:#2c3732;--brand:#74c4a3;--bi:#0f1a15;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--brand);color:var(--bi)}
+.top h1{font-size:22px}.top small{display:block;opacity:.8;font-size:13px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav button,.ghost{background:transparent;border:1px solid color-mix(in srgb,var(--bi) 40%,transparent);color:var(--bi);padding:7px 14px;border-radius:999px}
+.nav button[aria-pressed=true]{background:var(--bi);color:var(--brand);font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.btn{background:var(--brand);color:var(--bi);border:0;padding:9px 16px;border-radius:8px;font-weight:700}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-weight:500}
+.legend{display:flex;gap:6px;flex-wrap:wrap}
+.lg{border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:4px 12px;font-size:13px;display:flex;gap:6px;align-items:center}
+.lg[aria-pressed=false]{opacity:.45}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--tc);display:inline-block;flex:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.dow{background:var(--bg);text-align:center;font-size:12px;padding:6px;color:var(--mut);font-weight:700}
+.cell{background:var(--sf);min-height:104px;padding:4px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cell.off{background:var(--bg);color:var(--mut)}.cell.sel{box-shadow:inset 0 0 0 2px var(--brand)}
+.cell .n{font-size:12px;font-weight:700;padding:1px 5px;align-self:flex-start;border-radius:999px}
+.cell.today .n{background:var(--brand);color:var(--bi)}
+.chip{display:flex;gap:5px;align-items:center;border:0;text-align:left;font-size:12px;padding:2px 5px;border-radius:5px;background:color-mix(in srgb,var(--tc) 18%,var(--sf));border-left:3px solid var(--tc);min-width:0;width:100%}
+.chip span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.chip img{width:18px;height:18px;object-fit:cover;border-radius:3px;flex:none}
+.more{font-size:11px;color:var(--mut);padding-left:4px}
+.split{display:grid;grid-template-columns:1fr;gap:18px}
+.panel{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:14px}
+.panel h3{font-size:17px;margin-bottom:10px}
+.list{display:grid;gap:10px}
+.card{display:flex;gap:10px;background:var(--sf);border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:8px;padding:8px;cursor:pointer;text-align:left}
+.th{width:84px;height:62px;border-radius:6px;overflow:hidden;flex:none;background:color-mix(in srgb,var(--tc) 30%,var(--sf));display:grid;place-items:center}
+.th img{width:100%;height:100%;object-fit:cover}.ph{font-size:20px;color:var(--tc)}
+.cb{min-width:0;display:grid;gap:2px}.cb b{font-weight:700}.cb small{color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:11px}.pill.ads{background:var(--t1);color:#1c211e;border-color:var(--t1)}
+.empty{color:var(--mut);padding:10px 0}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:color-mix(in srgb,var(--line) 40%,var(--bg));border-radius:10px;padding:10px;min-height:200px}
+.col.over{outline:2px dashed var(--brand)}.col h3{font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between}
+.col .list .th{width:64px;height:48px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px}.kpi b{font:700 28px 'Bricolage Grotesque'}.kpi small{display:block;color:var(--mut)}
+.mix{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0}.mix i{background:var(--tc)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.shoot{margin-bottom:14px}.shoot ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.shoot li label{display:flex;gap:8px;align-items:center}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);width:min(760px,96vw);max-height:92vh;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--sf);z-index:2}
+.db{padding:16px 18px;display:grid;gap:12px}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.f input,.f select,.f textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);width:100%}
+.f textarea{min-height:84px;resize:vertical}
+.lk{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;background:var(--bg);border-radius:8px;padding:8px}
+.lk .th{width:96px;height:64px}.lk .in{display:grid;gap:6px;min-width:0}
+.lk input[type=url]{background:var(--sf);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%}
+.df{display:flex;gap:8px;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--sf)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;z-index:99}
+.hint{font-size:12px;color:var(--mut)}
+.note{margin-bottom:14px;border-left:4px solid var(--brand)}.note p{margin:3px 0}.bar2{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--tc)}input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--ink)}
+@media(min-width:900px){.split{grid-template-columns:1fr 340px}}
+@media(max-width:640px){.cell{min-height:58px}.chip span,.chip img{display:none}.chip{width:100%;height:6px;padding:0}.more{display:none}}
+@media print{.top,.bar,.btn,dialog{display:none!important}body{background:#fff;color:#000}}
+@media(prefers-reduced-motion:no-preference){.col{transition:outline-color .15s}}
+</style></head><body>
+<header class="top"><div><h1>Kava Content Studio</h1><small id="sy">Marketing calendar for Kava the Caffeine House</small></div>
+<nav class="nav" id="nav"></nav>
+<div class="nav"><button class="ghost" id="exp">Back up</button><button class="ghost" id="imp">Restore</button><input type="file" id="impf" accept="application/json" hidden></div></header>
+<main id="app"></main>
+<dialog id="dlg"></dialog><div class="toast" id="toast" hidden></div>
+<script>
+const TYPES={
+pro:{n:'Professional shoot',c:'var(--t1)',ads:true,v:[],plat:'Instagram Reel',tpl:['Order placed at the counter','Order being prepared, close-ups','Hero shot of the pour or plating','Serving the guest','Guest’s first sip or bite','Table and plate after the meal','Regular guest testimonial','Ad tag and call to action end card']},
+aes:{n:'Aesthetic and storyline',c:'var(--t2)',ads:false,v:['Aesthetic','Storyline','Collab with @kavathecaffeinehouse','Collab with personal page'],plat:'Instagram Reel',tpl:['Wide shot of the space','Window light and details','Slow pour macro','Hands and props b-roll','Story opener / hook','Closing frame']},
+inf:{n:'Influencer marketing',c:'var(--t3)',ads:false,v:['Brief sent','Visit scheduled','Video received'],plat:'Instagram Reel',tpl:['Send brief: dos, don’ts, tags','Welcome the influencer','Signature order shoot','Honest reaction take','Tag @kavathecaffeinehouse and location','Approve cut before it goes live']},
+dil:{n:'Day in the life',c:'var(--t4)',ads:false,v:['Coffee house owner','Day of Kava'],plat:'Instagram Reel',tpl:['Opening routine','Bean and stock check','Rush hour b-roll','Team moments','Behind the counter','Closing shot']},
+bnb:{n:'Airbnb',c:'var(--t5)',ads:false,v:['Aesthetic','Commentary','Influencer'],plat:'Instagram Reel',tpl:['Hook in the first 3 seconds','Room and space aesthetic shots','Coffee corner moment','Voiceover / commentary take','Call to action: book or visit']}};
+const STATUS=['Idea','Planned','Shoot-ready','Shot','Editing','Scheduled','Posted'];
+const PLAT=['Instagram Reel','YouTube','YouTube Shorts','TikTok','Facebook','Other'];
+const KEY='kava-content-v1',$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=s=>s?pd(s).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'No date';
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const todayS=iso(new Date()),uid=()=>Math.random().toString(36).slice(2,10);
+let items=[],view='cal',cur=new Date(),sel=todayS,hidden=new Set(),draft=null,lastLi=0;
+cur.setDate(1);
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){toast('Storage is full. Back up your data.')}}
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2400)}
+function seed(){const d=n=>iso(addD(new Date(),n)),s=(t,type,n,st,extra={})=>({id:uid(),title:t,date:d(n),type,variant:TYPES[type].v[0]||'',status:st,platform:'Instagram Reel',time:'18:00',brief:'',shots:TYPES[type].tpl.map(x=>({t:x,d:false})),caption:'',tags:'#kava #coffeehouse',location:'Kava the Caffeine House',collab:'',influencer:'',fee:'',ads:TYPES[type].ads,links:[],notes:'',...extra});
+return[s('Signature latte: order to table','pro',1,'Shoot-ready',{brief:'Follow one order from the counter to the guest and the empty plate. Add a regular guest’s testimonial.'}),s('Golden hour in the café','aes',3,'Planned',{brief:'Slow, calm shots with a short storyline. No ads.'}),s('Food blogger visit','inf',5,'Idea'),s('A day as the owner','dil',7,'Idea'),s('Airbnb stay and coffee corner','bnb',9,'Idea',{variant:'Commentary'})]}
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Storage is full')}};
+let db=null,sync='local',goals=ls('kava-goals',{pro:4,aes:6,inf:2,dil:2,bnb:2}),lib=ls('kava-lib',[]);
+const warn=e=>toast('Could not save: '+(e&&e.code||'try again'));
+function persist(it){if(db)db.collection('items').doc(it.id).set(it).catch(warn);else save()}
+function put(it){const n=items.findIndex(i=>i.id===it.id);n>=0?items[n]=it:items.push(it);persist(it)}
+function rm(id){items=items.filter(i=>i.id!==id);if(db)db.collection('items').doc(id).delete().catch(warn);else save()}
+function saveGoals(){db?db.doc('settings/goals').set(goals).catch(warn):lsSet('kava-goals',goals)}
+function putLib(l){const n=lib.findIndex(x=>x.id===l.id);n>=0?lib[n]=l:lib.push(l);db?db.collection('library').doc(l.id).set(l).catch(warn):lsSet('kava-lib',lib)}
+function rmLib(id){lib=lib.filter(x=>x.id!==id);db?db.collection('library').doc(id).delete().catch(warn):lsSet('kava-lib',lib)}
+async function initDb(){try{db=await claude.use('db')}catch(e){db=null}
+if(!db){items=load()||seed();sync='local';render();return}
+sync='loading';render();const tm=setTimeout(()=>{if(sync==='loading'){sync='slow';render()}},10000),er=()=>{clearTimeout(tm);sync='error';render()};
+db.collection('items').onSnapshot(s=>{clearTimeout(tm);sync='live';items=s.docs.map(d=>d.data());render()},er);
+db.collection('library').onSnapshot(s=>{lib=s.docs.map(d=>d.data());if(view==='lib'&&!document.activeElement?.closest?.('#libform'))render()},er);
+db.doc('settings/goals').onSnapshot(s=>{if(s.exists){goals={...goals,...s.data()};if(view==='over')render()}},er)}
+const tOf=i=>TYPES[i.type]||TYPES.pro,thumbOf=i=>(i.links||[]).find(l=>l.thumb);
+function card(i,drag){const t=tOf(i),th=thumbOf(i);return`<article class="card" style="--tc:${t.c}" data-open="${i.id}" ${drag?'draggable="true"':''} tabindex="0"><div class="th">${th?`<img src="${esc(th.thumb)}" alt="">`:'<span class="ph">&#9654;</span>'}</div><div class="cb"><b>${esc(i.title||'Untitled')}</b><small>${fmt(i.date)}, ${esc(i.platform)}</small><div class="tags"><i class="dot" style="--tc:${t.c}"></i>${esc(t.n)}${i.variant?' / '+esc(i.variant):''}</div><div class="tags"><span class="pill">${esc(i.status)}</span><span class="pill ${i.ads?'ads':''}">${i.ads?'Has ads':'No ads'}</span></div></div></article>`}
+function nav(){$('#nav').innerHTML=[['cal','Calendar'],['board','Pipeline'],['shoot','Shoot sheet'],['inf','Influencers'],['lib','Library'],['over','Overview']].map(([k,l])=>`<button data-view="${k}" aria-pressed="${view===k}">${l}</button>`).join('')}
+function legend(){return`<div class="legend">${Object.entries(TYPES).map(([k,t])=>`<button class="lg" data-flt="${k}" aria-pressed="${!hidden.has(k)}"><i class="dot" style="--tc:${t.c}"></i>${t.n}</button>`).join('')}</div>`}
+const vis=()=>items.filter(i=>!hidden.has(i.type));
+function rCal(){const y=cur.getFullYear(),m=cur.getMonth(),first=new Date(y,m,1),start=addD(first,-((first.getDay()+6)%7));
+let cells='';for(let k=0;k<42;k++){const d=addD(start,k),s=iso(d),its=vis().filter(i=>i.date===s);
+cells+=`<div class="cell ${d.getMonth()!==m?'off':''} ${s===todayS?'today':''} ${s===sel?'sel':''}" data-day="${s}"><span class="n">${d.getDate()}</span>${its.slice(0,3).map(i=>{const th=thumbOf(i);return`<button class="chip" style="--tc:${tOf(i).c}" data-open="${i.id}" title="${esc(i.title)}">${th?`<img src="${esc(th.thumb)}" alt="">`:''}<span>${esc(i.title||'Untitled')}</span></button>`}).join('')}${its.length>3?`<div class="more">+${its.length-3} more</div>`:''}</div>`}
+const day=vis().filter(i=>i.date===sel);
+return`<div class="bar"><div style="display:flex;gap:8px;align-items:center"><button class="btn sec sm" data-mo="-1" aria-label="Previous month">&lsaquo;</button><h2>${cur.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</h2><button class="btn sec sm" data-mo="1" aria-label="Next month">&rsaquo;</button><button class="btn sec sm" data-mo="0">Today</button></div><button class="btn" data-add="${sel}">+ Add content</button></div>${legend()}<div class="split" style="margin-top:12px"><div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')}${cells}</div><aside class="panel"><h3>${fmt(sel)}</h3><div class="list">${day.map(i=>card(i)).join('')||'<p class="empty">Nothing planned for this day. Add the video you want to shoot.</p>'}</div><p><button class="btn sec" data-add="${sel}">+ Add for this day</button></p></aside></div>`}
+function rBoard(){return`<div class="bar"><h2>Pipeline</h2><button class="btn" data-add="${todayS}">+ Add content</button></div>${legend()}<p class="hint">Drag a card to a column to change its status.</p><div class="board">${STATUS.map(s=>{const l=vis().filter(i=>i.status===s).sort((a,b)=>(a.date||'').localeCompare(b.date||''));return`<section class="col" data-drop="${s}"><h3>${s}<span>${l.length}</span></h3><div class="list">${l.map(i=>card(i,1)).join('')}</div></section>`}).join('')}</div>`}
+function rShoot(){const l=vis().filter(i=>i.date>=todayS&&['Idea','Planned','Shoot-ready'].includes(i.status)).sort((a,b)=>a.date.localeCompare(b.date));
+return`<div class="bar"><h2>Shoot sheet</h2><button class="btn" onclick="print()">Print</button></div>${legend()}${l.map(i=>`<section class="panel shoot" style="border-left:4px solid ${tOf(i).c}"><h3>${fmt(i.date)}: ${esc(i.title)}</h3><div class="hint">${esc(tOf(i).n)}${i.variant?' / '+esc(i.variant):''}, ${esc(i.location)}${i.time?', post at '+esc(i.time):''}${i.ads?', ads on':''}</div>${i.brief?`<p>${esc(i.brief)}</p>`:''}<ul>${(i.shots||[]).map((s,n)=>`<li><label><input type="checkbox" data-shot="${i.id}:${n}" ${s.d?'checked':''}>${esc(s.t)}</label></li>`).join('')}</ul><p><button class="btn sec sm" data-open="${i.id}">Edit</button></p></section>`).join('')||'<p class="empty">No upcoming shoots. Add ideas to the calendar and they will appear here.</p>'}`}
+function rOver(){const mo=iso(cur).slice(0,7),m=items.filter(i=>i.date.startsWith(mo)),by=k=>items.filter(i=>i.status===k).length;
+const up=items.filter(i=>i.date>=todayS&&i.date<=iso(addD(new Date(),7))).sort((a,b)=>a.date.localeCompare(b.date));
+const gaps=[];for(let n=0;n<14;n++){const s=iso(addD(new Date(),n));if(!items.some(i=>i.date===s))gaps.push(s)}
+const total=m.length||1;
+return`<div class="bar"><h2>Overview: ${cur.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</h2><button class="btn" data-add="${todayS}">+ Add content</button></div>
+<div class="kpis"><div class="kpi"><b>${m.length}</b><small>Videos this month</small></div><div class="kpi"><b>${by('Shoot-ready')}</b><small>Ready to shoot</small></div><div class="kpi"><b>${by('Editing')}</b><small>In editing</small></div><div class="kpi"><b>${by('Scheduled')}</b><small>Scheduled</small></div><div class="kpi"><b>${by('Posted')}</b><small>Posted</small></div><div class="kpi"><b>${m.filter(i=>i.ads).length}</b><small>With ads</small></div></div>
+${resultsPanel()}${goalsPanel(m)}<div class="split"><div class="panel"><h3>Content mix</h3><div class="mix">${Object.entries(TYPES).map(([k,t])=>`<i style="--tc:${t.c};width:${m.filter(i=>i.type===k).length/total*100}%"></i>`).join('')}</div>${Object.entries(TYPES).map(([k,t])=>`<div class="row"><span><i class="dot" style="--tc:${t.c}"></i> ${t.n}</span><b>${m.filter(i=>i.type===k).length}</b></div>`).join('')}
+<h3 style="margin-top:16px">Next 7 days</h3><div class="list">${up.map(i=>card(i)).join('')||'<p class="empty">Nothing planned this week.</p>'}</div></div>
+<aside class="panel"><h3>Days with no plan (next 14)</h3>${gaps.map(s=>`<div class="row"><span>${fmt(s)}</span><button class="btn sec sm" data-add="${s}">Plan</button></div>`).join('')||'<p class="empty">Every day is covered.</p>'}</aside></div>`}
+const isInf=i=>i.type==='inf'||i.variant==='Influencer'||i.influencer;
+function rInf(){const l=items.filter(isInf).sort((a,b)=>(a.date||'').localeCompare(b.date||'')),un=l.filter(i=>(i.paid||'Unpaid')==='Unpaid').length;
+return`<div class="bar"><h2>Influencers</h2><button class="btn" data-add="${todayS}">+ Add content</button></div><div class="kpis"><div class="kpi"><b>${l.length}</b><small>Influencer videos</small></div><div class="kpi"><b>${un}</b><small>Payments pending</small></div><div class="kpi"><b>${l.filter(i=>i.status==='Posted').length}</b><small>Posted</small></div><div class="kpi"><b>${l.reduce((a,i)=>a+(+i.views||0),0).toLocaleString('en-IN')}</b><small>Views</small></div></div><div class="panel">${l.map(i=>{const p=i.paid||'Unpaid';return`<div class="row" data-open="${i.id}" style="cursor:pointer;align-items:center"><span><b>${esc(i.influencer||'Influencer not set')}</b><br><small class="hint">${fmt(i.date)}, ${esc(i.title)}</small></span><span class="tags"><span class="pill">${esc(i.fee||'No fee set')}</span><span class="pill">${esc(i.status)}</span>${p!=='N/A'?`<button class="btn sec sm" data-paid="${i.id}">${esc(p)}</button>`:''}</span></div>`}).join('')||'<p class="empty">No influencer videos yet. Add one with the type Influencer marketing, or the Airbnb variant Influencer.</p>'}</div>`}
+function rLib(){return`<div class="bar"><h2>Caption and hashtag library</h2></div><div class="panel" id="libform"><div class="fg"><label class="f">Title<input id="lib-t" placeholder="e.g. Weekend brunch caption"></label><label class="f">Type<select id="lib-k"><option>Caption</option><option>Hashtags</option><option>Script or idea</option></select></label></div><label class="f" style="margin-top:10px">Text<textarea id="lib-x"></textarea></label><p><button class="btn" data-ladd>Save to library</button></p></div><div class="list" style="margin-top:14px">${lib.map(l=>`<div class="panel"><b>${esc(l.title)}</b> <span class="pill">${esc(l.kind)}</span><p style="white-space:pre-wrap">${esc(l.text)}</p><button class="btn sec sm" data-copy="${l.id}">Copy</button> <button class="btn sec sm" data-ldel="${l.id}">Delete</button></div>`).join('')||'<p class="empty">Save the captions and hashtag sets you reuse, then copy them into any video.</p>'}</div>`}
+function banner(){const D=n=>iso(addD(new Date(),n)),act=i=>i.status!=='Posted',ts=a=>a.map(i=>esc(i.title)).join(', '),od=items.filter(i=>i.date&&i.date<todayS&&['Idea','Planned','Shoot-ready'].includes(i.status)),td=items.filter(i=>i.date===todayS&&act(i)),tm=items.filter(i=>i.date===D(1)&&act(i));let h='';
+if(td.length)h+=`<p><b>Today:</b> ${ts(td)}</p>`;if(tm.length)h+=`<p><b>Tomorrow:</b> ${ts(tm)}</p>`;if(od.length)h+=`<p><b>Overdue, not shot yet:</b> ${ts(od)}</p>`;
+let s={local:'Saved in this browser only. Shared sync is unavailable here.',loading:'Connecting to the shared calendar…',slow:'The shared calendar can’t be reached yet. Showing the last saved copy.',error:'The shared calendar is unavailable. Check that you have access to this page.',live:''}[sync];
+if(sync==='live'&&!items.length){const loc=load();s='The shared calendar is empty.<br><button class="btn sm" data-sample>Add a sample plan</button> '+(loc&&loc.length?`<button class="btn sec sm" data-mig>Move the ${loc.length} items saved in this browser</button>`:'')}
+return(h||s)?`<div class="panel note">${h}${s?`<p class="hint">${s}</p>`:''}</div>`:''}
+function resultsPanel(){const p=items.filter(i=>i.status==='Posted'),sum=k=>p.reduce((a,i)=>a+(+i[k]||0),0),v=sum('views'),n=x=>x.toLocaleString('en-IN'),top=[...p].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,3),eng=v?((sum('likes')+sum('comments')+sum('saves'))/v*100).toFixed(1):'0',avg=Object.entries(TYPES).map(([k,t])=>{const l=p.filter(i=>i.type===k);return[t.n,l.length?Math.round(l.reduce((a,i)=>a+(+i.views||0),0)/l.length):0]}).sort((a,b)=>b[1]-a[1])[0];
+return`<div class="panel" style="margin-bottom:16px"><h3>Results from posted videos</h3><div class="kpis"><div class="kpi"><b>${n(v)}</b><small>Views</small></div><div class="kpi"><b>${n(sum('likes'))}</b><small>Likes</small></div><div class="kpi"><b>${n(sum('saves'))}</b><small>Saves</small></div><div class="kpi"><b>${n(sum('followers'))}</b><small>New followers</small></div><div class="kpi"><b>${eng}%</b><small>Engagement</small></div></div>${p.length?`<p class="hint">Best type by average views: <b>${esc(avg[0])}</b>. Top videos:</p>`+top.map(i=>`<div class="row"><span>${esc(i.title)}</span><b>${n(+i.views||0)}</b></div>`).join(''):'<p class="empty">Mark a video as Posted and add its views and likes to see results here.</p>'}</div>`}
+function goalsPanel(m){return`<div class="panel" style="margin-bottom:16px"><h3>Monthly goals</h3>${Object.entries(TYPES).map(([k,t])=>{const c=m.filter(i=>i.type===k).length,g=goals[k]||0;return`<div style="margin-bottom:10px"><div class="row" style="border:0"><span><i class="dot" style="--tc:${t.c}"></i> ${t.n}</span><span>${c} of <input type="number" min="0" value="${g}" data-goal="${k}" style="width:60px" aria-label="Goal for ${esc(t.n)}"></span></div><div class="bar2" style="--tc:${t.c}"><i style="width:${g?Math.min(100,c/g*100):0}%"></i></div></div>`}).join('')}</div>`}
+function render(){nav();const sy=$('#sy');if(sy&&sync==='live')sy.textContent='Shared calendar: changes appear for everyone live';$('#app').innerHTML=banner()+{cal:rCal,board:rBoard,shoot:rShoot,inf:rInf,lib:rLib,over:rOver}[view]()}
+/* dialog */
+function lkRows(){return draft.links.map((l,n)=>`<div class="lk"><div class="th" style="--tc:${TYPES[draft.type].c}">${l.thumb?`<img src="${esc(l.thumb)}" alt="">`:'<span class="ph">&#9654;</span>'}</div><div class="in"><input type="url" placeholder="https://… sample video link" value="${esc(l.url)}" data-li="${n}"><label class="btn sec sm" style="width:max-content">${l.thumb?'Change thumbnail':'Add thumbnail'}<input type="file" accept="image/*" data-th="${n}" hidden></label>${l.url&&/^https:\/\//.test(l.url)?`<a class="hint" href="${esc(l.url)}" target="_blank" rel="noopener">Open video</a>`:''}</div><button class="btn sec sm" data-rl="${n}" aria-label="Remove link">Remove</button></div>`).join('')||'<p class="hint">No reference videos yet.</p>'}
+function openItem(id,date){const ex=items.find(i=>i.id===id);
+draft=ex?JSON.parse(JSON.stringify(ex)):{id:uid(),title:'',date:date||todayS,type:'pro',variant:'',status:'Idea',platform:'Instagram Reel',time:'18:00',brief:'',shots:TYPES.pro.tpl.map(t=>({t,d:false})),caption:'',tags:'',location:'Kava the Caffeine House',collab:'',influencer:'',fee:'',ads:true,links:[],notes:''};
+draft._new=!ex;const D=$('#dlg'),o=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+D.innerHTML=`<div class="dh"><h2>${ex?'Edit content':'New content'}</h2><button class="btn sec sm" data-close>Close</button></div><div class="db">
+<label class="f">Title<input id="f-title" value="${esc(draft.title)}" placeholder="e.g. Signature latte: order to table"></label>
+<div class="fg"><label class="f">Date<input id="f-date" type="date" value="${esc(draft.date)}"></label><label class="f">Video type<select id="f-type">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}" ${k===draft.type?'selected':''}>${t.n}</option>`).join('')}</select></label><label class="f">Variant<select id="f-variant"></select></label><label class="f">Status<select id="f-status">${o(STATUS,draft.status)}</select></label></div>
+<div class="fg"><label class="f">Platform<select id="f-platform">${o(PLAT,draft.platform)}</select></label><label class="f">Post time<input id="f-time" type="time" value="${esc(draft.time)}"></label><label class="f">Location<input id="f-location" value="${esc(draft.location)}"></label><label class="f">Ads<select id="f-ads"><option value="1" ${draft.ads?'selected':''}>Contains ads</option><option value="0" ${!draft.ads?'selected':''}>No ads</option></select></label></div>
+<label class="f">What to shoot (concept and brief)<textarea id="f-brief">${esc(draft.brief)}</textarea></label>
+<label class="f">Shot list (one shot per line)<textarea id="f-shots" style="min-height:130px">${esc(draft.shots.map(s=>s.t).join('\n'))}</textarea></label>
+<div class="fg" id="f-people"><label class="f">Influencer or collab page<input id="f-collab" value="${esc(draft.influencer||draft.collab)}" placeholder="@handle"></label><label class="f">Fee or barter<input id="f-fee" value="${esc(draft.fee)}" placeholder="e.g. free meal + ₹5,000"></label></div>
+<div><b>Payment and results</b><p class="hint">Fill in after the video is posted.</p><div class="fg"><label class="f">Payment<select id="f-paid">${o(['N/A','Unpaid','Paid'],draft.paid||(draft.type==='inf'?'Unpaid':'N/A'))}</select></label><label class="f">Views<input id="f-views" type="number" min="0" value="${draft.views||''}"></label><label class="f">Likes<input id="f-likes" type="number" min="0" value="${draft.likes||''}"></label><label class="f">Comments<input id="f-comments" type="number" min="0" value="${draft.comments||''}"></label><label class="f">Saves<input id="f-saves" type="number" min="0" value="${draft.saves||''}"></label><label class="f">New followers<input id="f-followers" type="number" min="0" value="${draft.followers||''}"></label></div></div>
+<div><b>Reference videos</b><p class="hint">Paste a link, then add its thumbnail (choose an image, or paste a screenshot while the link box is selected).</p><div class="list" id="lks">${lkRows()}</div><p><button class="btn sec sm" data-al>+ Add video link</button></p></div>
+<label class="f">Caption<textarea id="f-caption">${esc(draft.caption)}</textarea></label><div class="fg"><label class="f">Hashtags<input id="f-tags" value="${esc(draft.tags)}"></label><label class="f">Notes (props, team, permissions)<input id="f-notes" value="${esc(draft.notes)}"></label></div></div>
+<div class="df"><span>${ex?'<button class="btn sec" data-del>Delete</button> <button class="btn sec" data-dup>Duplicate</button>':''}</span><button class="btn" data-save>Save</button></div>`;
+fillVar();D.showModal()}
+function fillVar(){const t=TYPES[$('#f-type').value];$('#f-variant').innerHTML=t.v.length?t.v.map(v=>`<option ${v===draft.variant?'selected':''}>${esc(v)}</option>`).join(''):'<option value="">None</option>';$('#f-variant').disabled=!t.v.length}
+async function thumb(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(360,im.width),h=im.height*w/im.width,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.65))};im.src=r.result};r.readAsDataURL(file)})}
+function collect(){const g=id=>$('#'+id).value,tp=g('f-type'),prev=Object.fromEntries(draft.shots.map(s=>[s.t,s.d]));
+Object.assign(draft,{title:g('f-title').trim(),date:g('f-date'),type:tp,variant:$('#f-variant').disabled?'':g('f-variant'),status:g('f-status'),platform:g('f-platform'),time:g('f-time'),location:g('f-location'),ads:g('f-ads')==='1',brief:g('f-brief'),shots:g('f-shots').split('\n').map(x=>x.trim()).filter(Boolean).map(t=>({t,d:!!prev[t]})),caption:g('f-caption'),tags:g('f-tags'),notes:g('f-notes'),fee:g('f-fee'),paid:g('f-paid'),views:+g('f-views')||0,likes:+g('f-likes')||0,comments:+g('f-comments')||0,saves:+g('f-saves')||0,followers:+g('f-followers')||0});
+const p=g('f-collab');if(tp==='inf'||draft.variant==='Influencer'){draft.influencer=p;draft.collab=''}else{draft.collab=p;draft.influencer=''}
+draft.links=draft.links.filter(l=>l.url||l.thumb)}
+function reLinks(){$('#lks').innerHTML=lkRows()}
+document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let x;
+if(x=c('[data-view]')){view=x.dataset.view;render();return}
+if(x=c('[data-flt]')){const k=x.dataset.flt;hidden.has(k)?hidden.delete(k):hidden.add(k);render();return}
+if(x=c('[data-mo]')){const n=+x.dataset.mo;if(n===0){cur=new Date();cur.setDate(1);sel=todayS}else cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);render();return}
+if(x=c('[data-paid]')){const it=items.find(i=>i.id===x.dataset.paid);it.paid=(it.paid||'Unpaid')==='Paid'?'Unpaid':'Paid';put(it);render();return}
+if(c('[data-ladd]')){const t=$('#lib-t').value.trim(),v=$('#lib-x').value.trim();if(!t||!v){toast('Add a title and text');return}putLib({id:uid(),title:t,kind:$('#lib-k').value,text:v});render();toast('Saved to library');return}
+if(x=c('[data-copy]')){const l=lib.find(q=>q.id===x.dataset.copy);navigator.clipboard?.writeText(l.text).then(()=>toast('Copied'),()=>toast('Copy failed'));return}
+if(x=c('[data-ldel]')){rmLib(x.dataset.ldel);render();return}
+if(c('[data-mig]')){const l=load()||[];l.forEach(q=>put(q));toast('Moved '+l.length+' items');return}
+if(c('[data-sample]')){seed().forEach(q=>put(q));return}
+if(x=c('[data-add]')){openItem(null,x.dataset.add);return}
+if(x=c('[data-open]')){openItem(x.dataset.open);return}
+if(x=c('[data-day]')){sel=x.dataset.day;render();return}
+if(c('[data-close]')){$('#dlg').close();return}
+if(c('[data-al]')){collect();draft.links.push({url:'',thumb:''});reLinks();return}
+if(x=c('[data-rl]')){draft.links.splice(+x.dataset.rl,1);reLinks();return}
+if(c('[data-save]')){collect();if(!draft.title){toast('Add a title first');return}const{_new,...it}=draft;put(it);$('#dlg').close();sel=it.date;cur=new Date(pd(it.date).getFullYear(),pd(it.date).getMonth(),1);render();toast('Saved');return}
+if(c('[data-del]')){if(confirm('Delete this content item?')){rm(draft.id);$('#dlg').close();render()}return}
+if(c('[data-dup]')){const it=JSON.parse(JSON.stringify(items.find(i=>i.id===draft.id)));it.id=uid();it.title+=' (copy)';it.status='Idea';put(it);$('#dlg').close();render();toast('Duplicated');return}});
+document.addEventListener('change',async e=>{const t=e.target;
+if(t.dataset.goal){goals[t.dataset.goal]=+t.value||0;saveGoals();render();return}
+if(t.id==='f-type'){const old=draft.type;draft.type=t.value;draft.variant='';fillVar();const sh=$('#f-shots');if(!sh.value.trim()||TYPES[old].tpl.join('\n')===sh.value.trim())sh.value=TYPES[t.value].tpl.join('\n');$('#f-ads').value=TYPES[t.value].ads?'1':'0';return}
+if(t.dataset.th!==undefined&&t.files[0]){collect();draft.links[+t.dataset.th].thumb=await thumb(t.files[0]);reLinks();return}
+if(t.dataset.shot){const[id,n]=t.dataset.shot.split(':'),it=items.find(i=>i.id===id);it.shots[+n].d=t.checked;put(it);return}
+if(t.id==='impf'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;a.forEach(x=>put(x));render();toast('Restored '+a.length+' items')}catch(_){toast('That file is not a valid backup')}};r.readAsText(t.files[0])}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.li!==undefined)draft.links[+t.dataset.li].url=t.value});
+document.addEventListener('focusin',e=>{if(e.target.dataset?.li!==undefined)lastLi=+e.target.dataset.li});
+document.addEventListener('paste',async e=>{if(!$('#dlg').open||!draft)return;const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(f&&draft.links[lastLi]){e.preventDefault();collect();draft.links[lastLi].thumb=await thumb(f);reLinks();toast('Thumbnail added')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.open&&e.target.matches('article'))openItem(e.target.dataset.open)});
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('[data-open][draggable]');if(c)dragId=c.dataset.open});
+document.addEventListener('dragover',e=>{const c=e.target.closest?.('[data-drop]');if(c&&dragId){e.preventDefault();c.classList.add('over')}});
+document.addEventListener('dragleave',e=>e.target.closest?.('[data-drop]')?.classList.remove('over'));
+document.addEventListener('drop',e=>{const c=e.target.closest?.('[data-drop]');if(c&&dragId){e.preventDefault();const it=items.find(i=>i.id===dragId);it.status=c.dataset.drop;put(it);dragId=null;render()}});
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,1)],{type:'application/json'}));a.download='kava-content-backup-'+todayS+'.json';a.click();toast('Backup downloaded')};
+$('#imp').onclick=()=>$('#impf').click();
+render();initDb();
+</script></body></html>
